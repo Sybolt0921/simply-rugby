@@ -1,0 +1,19 @@
+package com.sqa.simplyrugby.utils;
+
+import java.util.Random;
+
+public class SruCodeUtil {
+
+    private static final String PREFIX = "SRU";
+    private static final String CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    private static final Random RANDOM = new Random();
+
+    public static String generate() {
+        StringBuilder sb = new StringBuilder(PREFIX);
+        sb.append("-");
+        for (int i = 0; i < 8; i++) {
+            sb.append(CHARS.charAt(RANDOM.nextInt(CHARS.length())));
+        }
+        return sb.toString();
+    }
+}
